@@ -55,4 +55,11 @@ public interface VetRepository extends Repository<Vet, Integer> {
 	@Cacheable("vets")
 	Page<Vet> findAll(Pageable pageable) throws DataAccessException;
 
+	/**
+	 * Count all <code>Vet</code>s in the data store.
+	 * @return the number of <code>Vet</code>s
+	 */
+	@Transactional(readOnly = true)
+	long count() throws DataAccessException;
+
 }
